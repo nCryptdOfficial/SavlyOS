@@ -289,6 +289,12 @@ export default function SignIn() {
                 </Button>
               </form>
             </Form>
+            <p className="text-center text-sm text-muted-foreground">
+              New to SavlyOS?{" "}
+              <Link href="/sign-up" className="font-medium text-primary hover:underline">
+                Create an account
+              </Link>
+            </p>
           </div>
         </div>
       </div>
