@@ -9,7 +9,7 @@ import { WorkflowSection } from "@/features/landing/components/workflow-section"
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SavlyOS | Sublimation Business Workspace",
+  title: "Sublimation Business Workspace",
   description:
     "A web-first workspace designed to help sublimation businesses organize day-to-day operations.",
 };
