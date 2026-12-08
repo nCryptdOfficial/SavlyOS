@@ -1,7 +1,7 @@
 import { cache } from "react";
 
-export const GITHUB_OWNER = "itsnyein";
-export const GITHUB_REPO = "shadcn-admin";
+export const GITHUB_OWNER = "nCryptdOfficial";
+export const GITHUB_REPO = "SavlyOS";
 export const GITHUB_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
 
 export const getRepoStars = cache(async (): Promise<number | null> => {
