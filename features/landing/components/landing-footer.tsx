@@ -1,7 +1,7 @@
 import { FOOTER_LINKS } from "@/features/landing/data";
 import { GITHUB_OWNER, GITHUB_URL } from "@/lib/github";
 import { IconBrandGithub } from "@tabler/icons-react";
-import { Command } from "lucide-react";
+import { Layers3 } from "lucide-react";
 import Link from "next/link";
 
 export function LandingFooter() {
@@ -11,16 +11,16 @@ export function LandingFooter() {
         <div>
           <Link href="/" className="flex items-center gap-2">
             <span className="bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-md">
-              <Command className="size-4" />
+              <Layers3 className="size-4" />
             </span>
             <span className="text-[15px] font-semibold tracking-tight">
-              Shadcn Admin
+              SavlyOS
             </span>
           </Link>
 
           <p className="text-muted-foreground mt-4 max-w-sm text-sm leading-relaxed">
-            A free, open-source admin dashboard starter built with Next.js,
-            Tailwind CSS and shadcn/ui. MIT licensed and maintained by{" "}
+            A web-first workspace for organizing sublimation business
+            operations. Built on open-source tools and maintained by{" "}
             <Link
               href={`https://github.com/${GITHUB_OWNER}`}
               target="_blank"
@@ -53,13 +53,13 @@ export function LandingFooter() {
             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm transition-colors"
           >
             <IconBrandGithub className="size-4" />
-            Star the repo
+            View on GitHub
           </Link>
         </div>
       </div>
 
       <p className="text-muted-foreground mt-10 border-t border-dashed pt-6 text-xs">
-        © {new Date().getFullYear()} Shadcn Admin. MIT licensed.
+        © {new Date().getFullYear()} SavlyOS.
       </p>
     </footer>
   );
