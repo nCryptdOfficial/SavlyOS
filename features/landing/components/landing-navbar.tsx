@@ -1,6 +1,6 @@
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ArrowRight, Command } from "lucide-react";
+import { ArrowRight, Layers3 } from "lucide-react";
 import Link from "next/link";
 import { GithubStars } from "./github-stars";
 
@@ -17,10 +17,10 @@ export function LandingNavbar() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <span className="bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-md">
-            <Command className="size-4" />
+            <Layers3 className="size-4" />
           </span>
           <span className="text-[15px] font-semibold tracking-tight">
-            Shadcn Admin
+            SavlyOS
           </span>
         </Link>
 
@@ -56,7 +56,7 @@ export function LandingNavbar() {
               "hidden sm:inline-flex",
             )}
           >
-            Live demo <ArrowRight className="size-4" />
+            Open workspace <ArrowRight className="size-4" />
           </Link>
         </div>
       </nav>

@@ -1,98 +1,65 @@
-# Shadcn Admin
+# SavlyOS
 
-Production-ready admin dashboard powered by Next.js, Shadcn/UI and Better-Auth. Includes authentication flows, interactive charts, data tables, and a distinctive gradient-accented design system.
+SavlyOS is a web-first workspace for organizing sublimation business operations.
 
-<img width="1440" height="812" alt="Image" src="https://github.com/user-attachments/assets/63c9b66e-9b66-4a98-96b0-76a65d44e781" />
+## Development
 
-## Getting Started
+### Requirements
 
-### 1. Clone the repository
+- Node.js (LTS)
+- pnpm
 
-```bash
-git clone https://github.com/itsnyein/shadcn-admin.git
-cd shadcn-admin
-```
-
-### 2. Install dependencies
+### Install dependencies
 
 ```bash
 pnpm install
 ```
 
-### 3. Set up environment variables
+### Configure environment
+
+Copy the example environment file and provide the required values:
 
 ```bash
 cp .env.example .env
 ```
 
-Then update `.env` with your values.
+Do not commit secrets or production credentials.
 
-### 4. Set up database
+### Prepare the database
 
 ```bash
 pnpm db:generate
 pnpm db:migrate
 ```
 
-### 5. Seed the database
+Use the database workflow documented for your environment. Seed data is intended for development only.
 
-```bash
-pnpm db:seed
-```
-
-### 6. Run the development server
+### Start the development server
 
 ```bash
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000.
 
-## Test Credentials
+## Available commands
 
-After seeding the database, you can sign in with:
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start the local development server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Start the production server |
+| `pnpm lint` | Run ESLint |
+| `pnpm format` | Format the codebase |
+| `pnpm db:generate` | Generate database migrations |
+| `pnpm db:migrate` | Apply database migrations |
+| `pnpm db:push` | Push the current schema to the database |
+| `pnpm db:studio` | Open Drizzle Studio |
+| `pnpm db:seed` | Seed development data |
 
-- **Email:** admin@example.com
-- **Password:** Admin123!@#
+## Project principles
 
-## Docker Setup
-
-### 1. Set up environment variables
-
-```bash
-cp .env.example .env
-```
-
-Then update `.env` with your values.
-
-### 2. Build and run with Docker Compose
-
-```bash
-docker compose up --build
-```
-
-This will build the production image and start the app at [http://localhost:3000](http://localhost:3000).
-
-### 3. Or build and run manually
-
-```bash
-docker build -t shadcn-admin .
-docker run -p 3000:3000 --env-file .env shadcn-admin
-```
-
-### Stop the container
-
-```bash
-docker compose down
-```
-
-## Database Commands
-
-| Command                   | Description             |
-| ------------------------- | ----------------------- |
-| `pnpm db:push`            | Push schema to database |
-| `pnpm db:studio`          | Open Drizzle Studio     |
-| `pnpm db:generate`        | Generate migrations     |
-| `pnpm db:migrate`         | Run migrations          |
-| `pnpm db:seed`            | Seed test user          |
-| `pnpm db:seed -- --force` | Recreate test user      |
+- SavlyOS is the product identity and source of truth.
+- Keep authentication, authorization, and data access server-enforced.
+- Never use demo credentials against a shared or production database.
+- Validate changes in a preview environment before release.

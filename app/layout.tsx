@@ -30,10 +30,16 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Shadcn Admin",
-  description: "Shadcn Admin Dashboard",
+  title: {
+    default: "SavlyOS",
+    template: "%s | SavlyOS",
+  },
+  description:
+    "SavlyOS is a web-first workspace for organizing sublimation business operations.",
+  applicationName: "SavlyOS",
   icons: {
-    icon: "/favicon.png",
+    icon: "/savlyos.svg",
+    shortcut: "/savlyos.svg",
   },
 };
 

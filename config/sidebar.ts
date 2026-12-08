@@ -31,7 +31,7 @@ import {
 } from "@tabler/icons-react";
 import {
   AudioWaveform,
-  Command,
+  Layers3,
   GalleryVerticalEnd,
   KanbanIcon,
   MailIcon,
@@ -40,9 +40,9 @@ import {
 export const sidebarData: SidebarData = {
   teams: [
     {
-      name: "Shadcn Admin",
-      logo: Command,
-      plan: "NextJs + ShadcnUI",
+      name: "SavlyOS",
+      logo: Layers3,
+      plan: "Sublimation Workspace",
     },
     {
       name: "Acme Inc",

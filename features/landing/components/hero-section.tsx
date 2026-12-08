@@ -14,20 +14,19 @@ export async function HeroSection() {
       <div className="max-w-2xl">
         <span className="text-muted-foreground inline-flex items-center gap-2 rounded-full border border-dashed px-3 py-1 font-mono text-xs">
           <span className="bg-primary size-1.5 rounded-full" />
-          MIT · free forever
+          Built for sublimation businesses
         </span>
 
         <h1 className="mt-8 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-          The admin dashboard that is{" "}
+          Run your sublimation business with{" "}
           <span className="from-chart-1 via-chart-4 to-chart-1 bg-linear-to-r bg-clip-text text-transparent">
-            already finished
+            more clarity
           </span>
         </h1>
 
         <p className="text-muted-foreground mt-7 max-w-xl text-lg leading-relaxed text-pretty">
-          Twenty-plus working screens - tables, kanban, mail, calendar, AI chat
-          - on Next.js 16, React 19 and Tailwind v4. Wired to real auth and a
-          real database, not static mockups.
+          SavlyOS is a web-first workspace designed to bring your day-to-day
+          business operations into one organized place.
         </p>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -38,7 +37,7 @@ export async function HeroSection() {
               className: "w-full sm:w-auto",
             })}
           >
-            Explore the live demo
+            Open workspace
             <ArrowRight className="size-4" />
           </Link>
 
@@ -53,7 +52,7 @@ export async function HeroSection() {
             })}
           >
             <IconBrandGithub className="size-4" />
-            Star on GitHub
+            View source on GitHub
             {stars !== null ? (
               <>
                 <span aria-hidden className="bg-border ml-1 h-4 w-px" />

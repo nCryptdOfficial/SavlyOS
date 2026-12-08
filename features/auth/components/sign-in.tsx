@@ -204,7 +204,7 @@ export default function SignIn() {
                       <FormControl>
                         <Input
                           type="email"
-                          placeholder="admin@example.com"
+                          placeholder="you@example.com"
                           disabled={isLoading}
                           className="h-12 bg-muted/30 border-muted-foreground/20 transition-colors focus:bg-background"
                           {...field}
@@ -233,7 +233,7 @@ export default function SignIn() {
                         <div className="relative">
                           <Input
                             type={showPassword ? "text" : "password"}
-                            placeholder="Admin123!@#"
+                            placeholder="Enter your password"
                             disabled={isLoading}
                             className="h-12 bg-muted/30 border-muted-foreground/20 transition-colors focus:bg-background pr-12"
                             onBeforeInput={blockDisallowedPasswordChars}
@@ -289,6 +289,12 @@ export default function SignIn() {
                 </Button>
               </form>
             </Form>
+            <p className="text-center text-sm text-muted-foreground">
+              New to SavlyOS?{" "}
+              <Link href="/sign-up" className="font-medium text-primary hover:underline">
+                Create an account
+              </Link>
+            </p>
           </div>
         </div>
       </div>

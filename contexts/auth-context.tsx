@@ -14,6 +14,7 @@ interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  register: (name: string, email: string, password: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   signInSocial: (
     provider: "google" | "github",
@@ -32,7 +33,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const initAuth = async () => {
       try {
         const { data: session } = await authClient.getSession();
-
         if (session?.user) {
           setUser({
             id: session.user.id,
@@ -48,20 +48,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setIsLoading(false);
       }
     };
-
     initAuth();
   }, []);
 
-  const login = async (email: string, password: string) => {
-    const { data, error } = await authClient.signIn.email({
+  const register = async (name: string, email: string, password: string) => {
+    const { data, error } = await authClient.signUp.email({
+      name,
       email,
       password,
     });
+    if (error) {
+      throw new Error(error.message || "Failed to create account");
+    }
+    if (data?.user) {
+      setUser({
+        id: data.user.id,
+        name: data.user.name,
+        email: data.user.email,
+        avatar: data.user.image || "",
+        role: "user",
+      });
+    }
+  };
 
+  const login = async (email: string, password: string) => {
+    const { data, error } = await authClient.signIn.email({ email, password });
     if (error) {
       throw new Error(error.message || "Failed to sign in");
     }
-
     if (data?.user) {
       setUser({
         id: data.user.id,
@@ -81,7 +95,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const urlWithParam = redirectUrl.includes("?")
       ? `${redirectUrl}&auth=success`
       : `${redirectUrl}?auth=success`;
-
     await authClient.signIn.social({
       provider,
       callbackURL: urlWithParam,
@@ -92,9 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await authClient.signOut({
         fetchOptions: {
-          onSuccess: () => {
-            setUser(null);
-          },
+          onSuccess: () => setUser(null),
         },
       });
     } catch (error) {
@@ -109,6 +120,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         isAuthenticated: !!user,
         isLoading,
+        register,
         login,
         signInSocial,
         logout,
