@@ -118,10 +118,10 @@ export function SignInBrandPanel() {
           </span>
           <span className="flex flex-col leading-tight">
             <span className="text-[15px] font-semibold tracking-tight">
-              Shadcn Admin
+              SavlyOS
             </span>
             <span className="text-muted-foreground text-xs tracking-tight">
-              Admin Dashboard
+              Sublimation Business Workspace
             </span>
           </span>
         </Link>
