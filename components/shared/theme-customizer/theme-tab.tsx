@@ -67,8 +67,8 @@ export function ThemeTab({
 
   const { toggleTheme } = useCircularTransition();
 
-  const handleRandomShadcn = () => {
-    // Apply a random shadcn theme
+  const handleRandomBrandTheme = () => {
+    // Apply a random SavlyOS brand theme
     const randomTheme =
       colorThemes[Math.floor(Math.random() * colorThemes.length)];
     setSelectedTheme(randomTheme.value);
@@ -83,7 +83,7 @@ export function ThemeTab({
     const randomTheme =
       tweakcnThemes[Math.floor(Math.random() * tweakcnThemes.length)];
     setSelectedTweakcnTheme(randomTheme.value);
-    setSelectedTheme(""); // Clear shadcn selection
+    setSelectedTheme(""); // Clear brand theme selection
     setBrandColorsValues({}); // Clear brand colors state
     setImportedTheme(null); // Clear imported theme
     applyTweakcnTheme(randomTheme.preset, isDarkMode);
@@ -106,14 +106,14 @@ export function ThemeTab({
 
   return (
     <div className="p-4 space-y-6">
-      {/* Shadcn UI Theme Presets */}
+      {/* SavlyOS Theme Presets */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <Label className="text-sm font-medium">Shadcn UI Theme Presets</Label>
+          <Label className="text-sm font-medium">SavlyOS Theme Presets</Label>
           <Button
             variant="outline"
             size="sm"
-            onClick={handleRandomShadcn}
+            onClick={handleRandomBrandTheme}
             className="cursor-pointer"
           >
             <Dices className="h-3.5 w-3.5 mr-1.5" />
@@ -132,7 +132,7 @@ export function ThemeTab({
           }}
         >
           <SelectTrigger className="w-full cursor-pointer">
-            <SelectValue placeholder="Choose Shadcn Theme" />
+            <SelectValue placeholder="Choose a SavlyOS theme" />
           </SelectTrigger>
           <SelectContent className="max-h-60">
             <div className="p-2">
@@ -199,7 +199,7 @@ export function ThemeTab({
           value={selectedTweakcnTheme}
           onValueChange={(value) => {
             setSelectedTweakcnTheme(value);
-            setSelectedTheme(""); // Clear shadcn selection
+            setSelectedTheme(""); // Clear brand theme selection
             setBrandColorsValues({}); // Clear brand colors state
             setImportedTheme(null); // Clear imported theme
             const selectedPreset = tweakcnThemes.find(
