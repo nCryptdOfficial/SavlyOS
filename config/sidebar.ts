@@ -41,7 +41,7 @@ export const sidebarData: SidebarData = {
   teams: [
     {
       name: "SavlyOS",
-      logo: Command,
+      logo: Layers3,
       plan: "Sublimation Workspace",
     },
     {
