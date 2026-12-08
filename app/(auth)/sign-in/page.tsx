@@ -13,10 +13,10 @@ function SignInFallback() {
           </span>
           <span className="flex flex-col gap-1">
             <span className="text-[15px] font-semibold tracking-tight">
-              Shadcn Admin
+              SavlyOS
             </span>
             <span className="text-muted-foreground font-mono text-[10px] tracking-[0.14em] uppercase">
-              Admin Dashboard
+              Sublimation Business Workspace
             </span>
           </span>
         </div>
